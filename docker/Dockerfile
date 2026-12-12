@@ -10,7 +10,7 @@ ARG DEPS_IMAGE=local-deps
 # --build-arg). CI passes DEPS_IMAGE=dr3mro/valhalla-server-deps:<arch> so
 # this stage is never referenced and BuildKit skips it entirely.
 # ---------------------------------------------------------------------------
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS local-deps
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS local-deps
 
 RUN apk add --no-cache \
     build-base cmake samurai linux-headers perl bash git \
@@ -102,7 +102,7 @@ RUN export VALHALLA_VERSION="${VALHALLA_VERSION}" CCACHE_DISABLE=1 \
 # ---------------------------------------------------------------------------
 # Stage 3: runtime
 # ---------------------------------------------------------------------------
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 RUN apk add --no-cache postgresql17 postgresql17-client su-exec tini libstdc++ libgcc \
     && addgroup -S valhalla \
